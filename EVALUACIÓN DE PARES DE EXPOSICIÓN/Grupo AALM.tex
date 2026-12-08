@@ -1,1 +1,81 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{array,tabularx,booktabs,amsmath,xcolor,titlesec,fancyhdr}
 
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\lhead{\small\textbf{UTEQ} --- ISR-401 (GA-EXP-02 - SUM)}
+\rhead{\small Evaluadora: Fuertes Calvo Landy Lorena (FNR)}
+\cfoot{\thepage}
+
+\definecolor{accentnavy}{RGB}{24, 48, 82}
+\definecolor{softtint}{RGB}{238, 242, 247}
+
+\titleformat{\section}{\large\bfseries\color{accentnavy}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\noindent\fbox{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \textbf{\color{accentnavy}UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO} \hfill \textbf{GA-SUM-02 / EXP-1} \\
+    \small Carrera de Software --- Ingeniería de Requerimientos (ISR-401, Paralelo A) \\
+    \small \textbf{Evaluadora:} Fuertes Calvo Landy Lorena \quad \textbf{Equipo:} FNR \quad \textbf{Evaluado:} AALM (\textit{Fabro Arriendos}) \quad \textbf{Fecha:} 08/12/2026
+  }%
+}
+
+\section*{S2. Registro de Indicadores}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.1cm} c c X}
+    \toprule
+    \rowcolor{softtint}
+    Dimensión & Peso & Nivel & Evidencia concreta y observable \\
+    \midrule
+    D1. Cumplimiento de la guía & 10 & 3 & Las diapositivas presentan cinco capturas del caso \textit{Fabro Arriendos} (estructura organizativa, historias de usuario, requisitos funcionales, trazas y alerta SUSPECT) junto con el flujo de trabajo; en la revisión documental no se verifica la ejecución en vivo ni todos los puntos de control de la guía. \\
+    D2. Fundamentación conceptual & 20 & 4 & En la lámina 2 se diferencian elicitación, gestión y trazabilidad, en la 4 se incorporan líneas base y relaciones sospechosas, y en la 14 se aclara que una alerta no valida automáticamente una traza, apoyado en IREB y SWEBOK. \\
+    D3. Desarrollo técnico & 15 & 4 & La lámina 7 compara TraceCloud y Jira en propósito, trazabilidad y alcance sobre la base de referencias documentales, acotando la comparación a las capacidades reportadas sin extrapolar a versiones actuales. \\
+    D4. Análisis y recomendación & 20 & 3 & Las láminas 8, 12 y 13 conectan el uso de la herramienta con tres actores del arriendo, la consulta filtrada y el impacto de editar \texttt{BR-1}; las láminas 5 y 14 señalan límites, pero falta cerrar con una decisión explícita de adopción basada en dos razones del caso. \\
+    D5. Comunicación oral y visual & 25 & 2 & La organización visual y el contraste de color en las láminas 5 y 13 ayudan a distinguir etapas y alertas, pero varias capturas en las láminas 9--11 presentan texto reducido y no se observan fluidez oral, tiempo ni respuestas a preguntas. \\
+    D6. Fuentes y créditos & 10 & 3 & Al cierre se presentan ocho referencias en formato IEEE con autor, año y enlaces o datos en varias entradas; las capturas 01--05 se identifican como material del grupo, pero no todas incluyen fecha ni crédito individual completo. \\
+    \bottomrule
+\end{tabularx}
+
+\section*{S1. Datos de Identificación}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+    \toprule
+    Evaluadora: & Fuertes Calvo Landy Lorena \\
+    Equipo evaluador: & FNR \\
+    Equipo evaluado: & AALM (Proyecto: Fabro Arriendos) \\
+    Expositores: & Angelina Llerena, Frixon Moran y Alvia Erick \\
+    Actividad y tema: & GA-SUM-02 (EXP-1) --- Tema 7: TraceCloud (Gestión y trazabilidad de requisitos de software) \\
+    Fecha de sesión: & 08/12/2026 \\
+    Docente: & Gleiston Cicerón Guerrero Ulloa, PhD \\
+    \bottomrule
+\end{tabularx}
+
+\section*{S3. Cálculo de Nota Sugerida}
+
+Con los niveles asignados ($n_1=3$, $n_2=4$, $n_3=4$, $n_4=3$, $n_5=2$, $n_6=3$) en la exposición de Angelina Llerena, Frixon Moran y Alvia Erick:
+\[
+\text{Nota} = \frac{10(3) + 20(4) + 15(4) + 20(3) + 25(2) + 10(3)}{4} \times \frac{10}{100} = \frac{310}{40} = \mathbf{7.75}
+\]
+Aporte por ponderación (sobre 10): Angelina Llerena (fundamentos y estructura inicial en D1--D2): $\frac{10(3)+20(4)}{4}\times 0.1 = 2.75$; Frixon Moran (desarrollo técnico y análisis en D3--D4): $\frac{15(4)+20(3)}{4}\times 0.1 = 3.00$; Alvia Erick (comunicación visual y fuentes en D5--D6): $\frac{25(2)+10(3)}{4}\times 0.1 = 2.00$ (suma: $7.75$).
+
+\section*{S4. Retroalimentación Constructiva}
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Fortaleza observable:} La lámina 13 muestra de forma concreta cómo modificar \texttt{BR-1} genera una marca \textit{SUSPECT} sobre \texttt{FR-1} y los casos de prueba vinculados, separando la detección de cambios de la validación humana.
+    \item \textbf{Mejora concreta:} Agregar en la lámina 14 una recomendación explícita para \textit{Fabro Arriendos} respaldada por dos razones del dominio (por ejemplo, trazabilidad de dependencias ante cambios y control de búsqueda) y un criterio claro para descartar TraceCloud cuando no aplique.
+\end{enumerate}
+
+\end{document}
