@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{array,tabularx,booktabs,amsmath,xcolor,titlesec,fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\lhead{\small\textbf{UTEQ} --- ISR-401 (GA-EXP-02 - SUM)}
+\rhead{\small Evaluadora: Fuertes Calvo Landy Lorena (FNR)}
+\cfoot{\thepage}
+
+\definecolor{accentnavy}{RGB}{24, 48, 82}
+\definecolor{softtint}{RGB}{238, 242, 247}
+
+\titleformat{\section}{\large\bfseries\color{accentnavy}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\noindent\fbox{%
+  \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+    \textbf{\color{accentnavy}UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO} \hfill \textbf{GA-SUM-02 / EXP-1} \\
+    \small Carrera de Software --- Ingeniería de Requerimientos (ISR-401, Paralelo A) \\
+    \small \textbf{Evaluadora:} Fuertes Calvo Landy Lorena \quad \textbf{Equipo:} FNR \quad \textbf{Evaluado:} CES \quad \textbf{Fecha:} 08/12/2026
+  }%
+}
+
+\section*{S2. Registro de Indicadores}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.1cm} c c X}
+    \toprule
+    \rowcolor{softtint}
+    Dimensión & Peso & Nivel & Evidencia concreta y observable \\
+    \midrule
+    D1. Cumplimiento de la guía & 10 & 3 & Las láminas 10--13 registran la apertura del proyecto STA, el documento REQ, los estados de tres artefactos y una variación de requisito; la lámina 14 indica que CP-01 no se probó sobre un sistema ya desplegado, sin comprobarse operación en vivo ni la totalidad de la guía. \\
+    D2. Fundamentación conceptual & 20 & 4 & En las láminas 3, 4 y 12 se separan elicitación, gestión y trazabilidad, mostrando además vínculos de tipo \textit{Reference}; el marco se apoya en IREB, mencionado en la lámina 3 y listado en la 15. \\
+    D3. Desarrollo técnico & 15 & 4 & El cuadro comparativo de la lámina 8 contrasta ReqView y Jira en cuatro ejes (enfoque, estructura, relaciones y aplicación prevista), citando las fuentes [2], [5], [6] y [8] y precisando Jira Data Center. \\
+    D4. Análisis y recomendación & 20 & 4 & Las láminas 6 y 9 sustentan el uso de la herramienta mediante la clasificación de requisitos de tutorías y el seguimiento de pruebas, mientras la lámina 7 advierte que sostener enlaces requiere responsables y revisión humana. \\
+    D5. Comunicación oral y visual & 25 & 2 & Los bloques de las láminas 3 y 7 ordenan conceptos con encabezados claros, aunque las capturas en las láminas 10 y 13 tienen letra pequeña y no se verifican fluidez oral, duración ni respuestas en sala. \\
+    D6. Fuentes y créditos & 10 & 3 & La lámina 15 agrupa ocho referencias y las láminas 2--8 señalan sus índices, pero [7] carece de enlace o DOI visible y las capturas de las láminas 11 y 13 no consignan autoría individual completa. \\
+    \bottomrule
+\end{tabularx}
+
+\section*{S1. Datos de Identificación}
+
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+    \toprule
+    Evaluadora: & Fuertes Calvo Landy Lorena \\
+    Equipo evaluador: & FNR \\
+    Equipo evaluado: & CES (Integrantes: Mayra Córdova, Angelo Espinoza y Joseph Saltos) \\
+    Actividad y tema: & GA-SUM-02 (EXP-1) --- Gestión de requisitos: ReqView. Sistema de Tutorías y Seguimiento Académico \\
+    Fecha de sesión: & 08/12/2026 \\
+    Docente: & Gleiston Cicerón Guerrero Ulloa, PhD \\
+    \bottomrule
+\end{tabularx}
+
+\section*{S3. Cálculo de Nota Sugerida}
+
+Con los niveles asignados ($n_1=3$, $n_2=4$, $n_3=4$, $n_4=4$, $n_5=2$, $n_6=3$) para el equipo CES (Mayra Córdova, Angelo Espinoza y Joseph Saltos):
+\[
+\text{Nota} = \frac{10(3) + 20(4) + 15(4) + 20(4) + 25(2) + 10(3)}{4} \times \frac{10}{100} = \frac{335}{40} = \mathbf{8.375}
+\]
+Desglose por bloques sobre 10: cumplimiento y base conceptual (D1--D2): $\frac{10(3)+20(4)}{4}\times 0.1 = 2.75$; desarrollo técnico y análisis (D3--D4): $\frac{15(4)+20(4)}{4}\times 0.1 = 3.50$; comunicación y fuentes (D5--D6): $\frac{25(2)+10(3)}{4}\times 0.1 = 2.125$ (total: $8.375$).
+
+\section*{S4. Retroalimentación Constructiva}
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Fortaleza observable:} La lámina 13 evidencia con precisión qué elementos cambian al sumar la descripción de la dificultad estudiantil: se actualizan \texttt{RF-01} y \texttt{CP-01} mientras \texttt{N-01} permanece sin cambios, ilustrando un impacto concreto del control de cambios.
+    \item \textbf{Mejora concreta:} Expandir ambos historiales de la lámina 13, resaltar con dos recuadros el ajuste en \texttt{RF-01} y la verificación actualizada en \texttt{CP-01}, y agregar el crédito de ambas capturas.
+\end{enumerate}
+
+\end{document}
