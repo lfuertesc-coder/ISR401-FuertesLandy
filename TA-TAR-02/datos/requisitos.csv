@@ -1,0 +1,21 @@
+id,tipo,enunciado,moscow,justificacion_moscow,esfuerzo_ph
+RF-01,Funcional,"El sistema deberá registrar a cada productor con cédula, nombres, apellidos, comunidad y teléfono.",M,Identifica al vendedor en cada compra.,3
+RF-02,Funcional,El sistema deberá permitir buscar productores por cédula o por apellido.,S,Facilita la búsqueda de información.,2
+RF-03,Funcional,"El sistema deberá registrar cada recepción de cacao seco con el productor, la fecha y la hora.",M,Permite registrar las entregas.,3
+RF-04,Funcional,El sistema deberá permitir seleccionar la variedad de cacao entre Nacional y CCN-51.,S,Permite diferenciar Nacional y CCN-51.,1
+RF-05,Funcional,El sistema deberá registrar el peso bruto en libras y la cantidad de sacos de cada recepción.,M,Permite conocer el peso recibido.,2
+RF-06,Funcional,El sistema deberá calcular el peso neto en quintales como (peso bruto − tara por saco × número de sacos) × (1 − porcentaje de descuento) ÷ 100.,M,Reduce errores en el pesaje.,3
+RF-07,Funcional,El sistema deberá registrar la calificación del cacao recibido según la escala de la asociación.,M,Influye en la valoración del producto.,2
+RF-08,Funcional,El sistema deberá registrar el precio por quintal vigente en la fecha de la recepción.,M,Es necesario para calcular la compra.,2
+RF-09,Funcional,El sistema deberá calcular el valor de la compra multiplicando el peso neto en quintales por el precio por quintal.,M,Determina el dinero que recibe el productor.,3
+RF-10,Funcional,El sistema deberá registrar el valor pagado y el método de pago de cada compra: efectivo o cheque.,M,Permite controlar los pagos realizados.,3
+RF-11,Funcional,El sistema deberá generar un romaneo con número único y secuencial por cada recepción de cacao.,M,Respalda la transacción comercial.,3
+RF-12,Funcional,El sistema deberá mostrar el historial de entregas y pagos de un productor en un rango de fechas.,C,Facilita las consultas anteriores.,3
+RC-01,Calidad,El sistema deberá guardar una recepción en un máximo de 3 segundos después de que el usuario confirme los datos.,S,Reduce el tiempo de atención.,3
+RC-02,Calidad,El sistema deberá exigir contraseñas de al menos 8 caracteres que combinen letras y números.,M,Protege el acceso al sistema.,2
+RC-03,Calidad,"El sistema deberá estar disponible al menos el 99 % del horario de acopio, de lunes a sábado de 07:00 a 17:00, medido cada mes.",W,La meta del 99 % se plantea para una versión posterior.,4
+RC-04,Calidad,Un usuario nuevo deberá registrar una compra sin errores en menos de 5 minutos después de 30 minutos de capacitación.,S,Facilita el manejo del sistema.,3
+RC-05,Calidad,El sistema deberá mostrar los valores monetarios en dólares con exactamente 2 decimales.,M,Permite presentar correctamente los valores monetarios.,1
+RC-06,Calidad,"El sistema deberá permitir restaurar los datos en menos de 2 horas, con una pérdida máxima de 24 horas de información.",S,Reduce el riesgo de pérdida de información.,3
+RC-07,Calidad,El sistema deberá almacenar al menos 10 000 recepciones sin superar el tiempo de RC-01.,C,Permite atender el crecimiento futuro.,2
+RC-08,Calidad,"El sistema deberá registrar el usuario, la fecha y la hora del 100 % de las modificaciones de pagos.",M,Permite controlar las modificaciones de pagos.,3
