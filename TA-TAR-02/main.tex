@@ -1,0 +1,141 @@
+% TA-TAR-02 — Priorización de requisitos con MoSCoW, Kano y votación ponderada
+% Compilar: ver README.md (python3 datos/calculos.py; luego latexmk -pdf main.tex)
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{csquotes}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.4em}
+\renewcommand{\arraystretch}{1.15}
+
+% Valores calculados por datos/calculos.py (los archivos de generados/ están en el repositorio)
+\input{generados/valores.tex}
+% \filas{archivo} inserta filas generadas dentro de una tabla (usa el \input primitivo)
+\makeatletter\newcommand{\filas}[1]{\@@input generados/#1 }\makeatother
+
+\begin{document}
+
+\begin{center}
+  {\large Universidad Técnica Estatal de Quevedo · Facultad de Ciencias de la Computación}\\[2pt]
+  Ingeniería de Requerimientos (ISR-401) · Cuarto nivel · Paralelo A\\[10pt]
+  {\Large\bfseries Priorización de requisitos con MoSCoW, Kano y votación ponderada}\\[4pt]
+  {\large Dominio: Asociación de productores de cacao — acopio y pagos}\\[8pt]
+  Landy Lorena Fuertes Calvo\\
+  TA-TAR-02 · Fecha límite de commits: 16 de diciembre de 2026
+\end{center}
+
+% =====================================================================
+\section{Introducción}
+% ESCRIBE AQUÍ (con tus palabras): qué hace la asociación, quiénes son las
+% partes interesadas (socios productores, acopiador, tesorero, directiva...),
+% qué problema resuelve el sistema y cuál es el objetivo de este trabajo.
+
+% =====================================================================
+\section{Fundamentación}
+% ESCRIBE AQUÍ, citando las fuentes que hayas leído (\cite{...}):
+%  - Qué pide ISO/IEC/IEEE 29148 a un requisito bien formado \cite{iso29148}.
+%  - Calidad cuantificada con ISO/IEC 25010 \cite{iso25010}.
+%  - MoSCoW: las cuatro categorías y la regla del 60 % de esfuerzo \cite{clegg1994,berander2005}.
+%  - Kano: pregunta funcional y disfuncional, tabla de evaluación y categorías \cite{kano1984,berger1993}.
+%  - Votación ponderada (100 puntos / cumulative voting) \cite{berander2005}.
+%  - Correlación de rangos de Spearman y cómo se interpreta \cite{spearman1904}.
+
+% =====================================================================
+\section{Requisitos del dominio}
+% ESCRIBE AQUÍ: cómo obtuviste los requisitos (entrevista, observación...).
+% Los requisitos se escriben en datos/requisitos.csv y la tabla se genera sola.
+
+\begin{longtable}{@{}l l p{0.68\textwidth}@{}}
+\caption{Requisitos del sistema (ISO/IEC/IEEE 29148)}\label{tab:req}\\
+\toprule ID & Tipo & Enunciado \\ \midrule \endfirsthead
+\toprule ID & Tipo & Enunciado \\ \midrule \endhead
+\filas{tabla_requisitos.tex}
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Priorización MoSCoW}
+% ESCRIBE AQUÍ: cómo estimaste el esfuerzo (puntos de historia u horas) y
+% con qué criterio asignaste cada categoría.
+
+\begin{longtable}{@{}l l p{0.55\textwidth} r@{}}
+\caption{Categoría MoSCoW y justificación}\label{tab:moscow}\\
+\toprule ID & Categoría & Justificación & Esfuerzo \\ \midrule \endfirsthead
+\toprule ID & Categoría & Justificación & Esfuerzo \\ \midrule \endhead
+\filas{tabla_moscow.tex}
+\bottomrule
+\end{longtable}
+
+\begin{table}[htbp]\centering
+\caption{Esfuerzo por categoría MoSCoW}\label{tab:esfuerzo}
+\begin{tabular}{@{}l r r r@{}}\toprule
+Categoría & Requisitos & Esfuerzo & \% del total \\ \midrule
+\filas{tabla_esfuerzo.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+El grupo \emph{Must} representa el \PorcentajeMust\,\% del esfuerzo estimado.
+% ESCRIBE AQUÍ: comenta si cumple el límite del 60 % y qué ajustaste.
+
+% =====================================================================
+\section{Cuestionario Kano}
+% ESCRIBE AQUÍ: las 8 características, quiénes respondieron (por rol, sin
+% nombres), cómo se aplicó el cuestionario y en qué fechas.
+Respondieron \NumParticipantesKano{} personas del dominio. La clasificación sigue
+la tabla de evaluación de Kano y se resuelven los empates con la regla
+M\,$>$\,O\,$>$\,A\,$>$\,I \cite{berger1993}.
+
+\begin{table}[htbp]\centering\small
+\caption{Tabulación y clasificación Kano}\label{tab:kano}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l X l c c c c c c l r r@{}}\toprule
+ID & Característica & Req. & M & O & A & I & R & Q & Clase & Better & Worse \\ \midrule
+\filas{tabla_kano.tex}
+\bottomrule\end{tabularx}
+\end{table}
+% ESCRIBE AQUÍ: interpreta los resultados (qué es obligatorio para los socios,
+% qué les sorprendería, qué les es indiferente).
+
+% =====================================================================
+\section{Votación ponderada}
+% ESCRIBE AQUÍ: quiénes votaron (por rol) y cómo se aplicó.
+Votaron \NumVotantes{} personas, cada una con 100 puntos.
+
+\input{generados/tabla_votacion.tex}
+
+% =====================================================================
+\section{Comparación de los tres órdenes}
+\begin{longtable}{@{}l l r r r r r@{}}
+\caption{Rangos MoSCoW y de votación para Spearman}\label{tab:spearman}\\
+\toprule ID & MoSCoW & $R_{M}$ & Puntos & $R_{V}$ & $d$ & $d^2$ \\ \midrule \endfirsthead
+\toprule ID & MoSCoW & $R_{M}$ & Puntos & $R_{V}$ & $d$ & $d^2$ \\ \midrule \endhead
+\filas{tabla_spearman.tex}
+\bottomrule
+\end{longtable}
+
+Con empates, $\rho$ se calcula como la correlación de Pearson entre los rangos
+promediados: $\rho =$ \RhoSpearman{} ($n =$ \NSpearman). Como referencia, la fórmula
+simple $\rho = 1 - \frac{6\sum d^2}{n(n^2-1)}$ da \RhoSimple.
+% ESCRIBE AQUÍ: coincidencias y discrepancias entre MoSCoW, Kano y votación,
+% y por qué crees que ocurren. Es la parte que más pesa (D4).
+
+% =====================================================================
+\section{Lista priorizada para la primera versión}
+% ESCRIBE AQUÍ: la lista final y por qué cada requisito que queda fuera
+% espera a una versión posterior, apoyándote en los datos.
+
+% =====================================================================
+\section{Declaración de uso de inteligencia artificial}
+% COMPLETA con honestidad: herramienta y versión, para qué se usó y cómo
+% verificaste el resultado. Ejemplo de estructura:
+% Herramienta: ... (versión ...). Uso: ... Verificación: ...
+
+\bibliographystyle{ieeetr}
+\bibliography{referencias}
+\end{document}
