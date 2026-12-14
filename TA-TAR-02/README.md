@@ -34,8 +34,20 @@ Identificar y priorizar los requisitos de un sistema de gestión de acopio y pag
 
 ## Compilación
 
-Las instrucciones de compilación se incorporarán cuando se prepare el documento LaTeX.
+Requisitos: Python 3.8 o superior y una distribución LaTeX completa (TeX Live 2022+, MiKTeX u Overleaf).
+
+Desde la carpeta `TA-TAR-02/`:
+
+```bash
+python3 datos/calculos.py      # 1. recalcula resultados y tablas desde los CSV
+pdflatex main.tex              # 2. primera pasada
+bibtex main                    # 3. referencias
+pdflatex main.tex              # 4. segunda pasada
+pdflatex main.tex              # 5. resuelve referencias cruzadas
+```
+
+Archivo principal: `main.tex`. Resultado: `main.pdf`.
 
 ## Uso de inteligencia artificial
 
-Se utilizó ChatGPT como apoyo .
+Se utilizó ChatGPT como apoyo en la organización preliminar de los requisitos, y Claude (Anthropic) como apoyo para revisar la redacción de los requisitos según ISO/IEC/IEEE 29148 e ISO/IEC 25010, y para preparar la plantilla LaTeX, el script de cálculos y el formato de los instrumentos. Los datos de las encuestas, la priorización y el análisis son de elaboración propia y se verificaron con los participantes.
