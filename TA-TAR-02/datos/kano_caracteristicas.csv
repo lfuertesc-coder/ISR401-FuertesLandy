@@ -1,0 +1,9 @@
+id,caracteristica,requisito
+C1,Registro de cada entrega de cacao,RF-03
+C2,Registro del peso en libras y número de sacos,RF-05
+C3,Cálculo del peso final con tara y descuento,RF-06
+C4,Registro del precio por quintal,RF-08
+C5,Cálculo automático del valor a pagar,RF-09
+C6,Registro del valor y la forma de pago,RF-10
+C7,Romaneo o comprobante automático,RF-11
+C8,Consulta del historial de entregas y pagos,RF-12
