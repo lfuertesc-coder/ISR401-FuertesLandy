@@ -38,9 +38,16 @@ DESEMPATE_KANO = ['M', 'O', 'A', 'I', 'R', 'Q']  # regla M > O > A > I
 
 
 def leer(nombre):
+    """Lee un CSV separado por coma, punto y coma o tabulador (Excel en español usa ';')."""
     ruta = os.path.join(BASE, nombre)
+    if not os.path.exists(ruta):
+        return []
     with open(ruta, encoding='utf-8-sig', newline='') as f:
-        return list(csv.DictReader(f))
+        texto = f.read()
+    primera = texto.splitlines()[0] if texto.strip() else ''
+    sep = max([',', ';', '\t'], key=primera.count) if primera else ','
+    filas = list(csv.DictReader(texto.splitlines(), delimiter=sep))
+    return [{(k or '').strip(): (v or '').strip() for k, v in fila.items()} for fila in filas]
 
 
 def escribir_csv(nombre, cabecera, filas):
@@ -54,7 +61,7 @@ def tex(s):
     s = str(s)
     for a, b in [('\\', r'\textbackslash{}'), ('&', r'\&'), ('%', r'\%'), ('$', r'\$'),
                  ('#', r'\#'), ('_', r'\_'), ('{', r'\{'), ('}', r'\}'), ('~', r'\textasciitilde{}'),
-                 ('^', r'\textasciicircum{}')]:
+                 ('^', r'\textasciicircum{}'), ('−', r'$-$'), ('×', r'$\times$'), ('÷', r'$\div$')]:
         s = s.replace(a, b)
     return s
 
@@ -145,16 +152,32 @@ if len([r for r in req if r['enunciado'].strip()]) < 20 or n_rf < 12 or n_rnf < 
 
 # ---------------- Kano ----------------
 car = leer('kano_caracteristicas.csv')
-resp = leer('kano_respuestas.csv')
 cuenta = defaultdict(Counter)
 participantes_kano = set()
-for r in resp:
-    f, d = num(r['funcional']), num(r['disfuncional'])
-    if f is None or d is None:
-        continue
-    k = r['caracteristica'].strip()
-    cuenta[k][TABLA_KANO[int(f)][int(d)]] += 1
-    participantes_kano.add(r['participante'].strip())
+ancho = leer('respuestas_kano.csv')
+if ancho:
+    # Formato ancho: Pregunta, Caracteristica, Tipo (F/D), P01, P02, ...
+    cols_p = [c for c in ancho[0] if c not in ('Pregunta', 'Caracteristica', 'Característica', 'Tipo')]
+    pares = defaultdict(dict)
+    for r in ancho:
+        k = r.get('Caracteristica') or r.get('Característica', '')
+        tipo = r.get('Tipo', '').upper()[:1]
+        for p in cols_p:
+            v = num(r.get(p))
+            if v is not None:
+                pares[(k, p)][tipo] = int(v)
+    for (k, p), fd in pares.items():
+        if 'F' in fd and 'D' in fd:
+            cuenta[k][TABLA_KANO[fd['F']][fd['D']]] += 1
+            participantes_kano.add(p)
+else:
+    # Formato largo: participante, caracteristica, funcional, disfuncional
+    for r in leer('kano_respuestas.csv'):
+        f, d = num(r.get('funcional')), num(r.get('disfuncional'))
+        if f is None or d is None:
+            continue
+        cuenta[r['caracteristica']][TABLA_KANO[int(f)][int(d)]] += 1
+        participantes_kano.add(r['participante'])
 filas_k_csv, filas_k_tex = [], []
 for c in car:
     k = c['id'].strip()
@@ -181,8 +204,15 @@ if len(participantes_kano) < 5:
     avisos.append(f'Kano: {len(participantes_kano)} participantes con respuestas (se piden al menos 5).')
 
 # ---------------- Votación ponderada ----------------
-vot = leer('votacion.csv')
-votantes = [c for c in (vot[0].keys() if vot else []) if c != 'requisito']
+crudo = leer('votacion_ponderada.csv') or leer('votacion.csv')
+vot, votantes = [], []
+if crudo:
+    col_id = next((c for c in crudo[0] if c.lower() in ('requisito', 'codigo', 'código', 'id')), list(crudo[0])[0])
+    filas_req = [r for r in crudo if r.get(col_id) in ids]
+    # Votantes = columnas con solo números o vacías (se ignora la del texto del requisito)
+    votantes = [c for c in crudo[0] if c != col_id and
+                all(num(r.get(c)) is not None or not r.get(c) for r in filas_req)]
+    vot = [dict(r, requisito=r[col_id]) for r in filas_req]
 sumas = {v: 0.0 for v in votantes}
 puntos = {}
 for r in vot:
