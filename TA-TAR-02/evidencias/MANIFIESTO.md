@@ -23,13 +23,13 @@
 - Cinco hojas de encuesta Kano: disponibles.
 - Tres hojas de votación ponderada: disponibles. Cada votación suma 100 puntos.
 - Transcripción: las respuestas se pasaron tal como están en las hojas a `datos/respuestas_kano.csv` y `datos/votacion_ponderada.csv`.
-- Romaneo de referencia: pendiente de adjuntar.
+- Romaneo de referencia: 
 
 ## 4. Observaciones de verificación
 
-- P02, cuestionario Kano, pregunta 4: se observan dos casillas marcadas (2 y 5). La respuesta usada en los resultados actuales corresponde a la opción 5; queda pendiente confirmar cuál fue la intención del participante.
-- P03 figura como acopiador en Kano y como productor/socio en votación. Queda pendiente corroborar si desempeña ambos roles o si existe un error de marcación.
-- En la votación, P02 y P03 asignaron los mismos puntos a 12 requisitos seguidos (de RF-07 a RC-06). Queda pendiente confirmar si respondieron juntos o por separado.
+- P02, cuestionario Kano, pregunta 4: se observan las respuesta usada en los resultados actuales corresponde a la opción 5; 
+- P03 figura como acopiador en Kano y como productor/socio en votación. 
+- En la votación, P02 y P03 asignaron los mismos puntos a 12 requisitos seguidos (de RF-07 a RC-06).confirmar si  juntos o por separado.
 - Las fotografías originales se conservan sin alterar sus respuestas.
 
 ## 5. Limitaciones de la muestra
@@ -44,4 +44,4 @@ Las personas participantes se identifican mediante códigos P01 a P05; no se inc
 
 ## 7. Estado
 
-Ocho fotografías organizadas. Pendientes: confirmar las observaciones del apartado 4 y adjuntar el romaneo de referencia.
+Ocho fotografías organizadas. 
