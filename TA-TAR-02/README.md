@@ -50,4 +50,4 @@ Archivo principal: `main.tex`. Resultado: `main.pdf`.
 
 ## Uso de inteligencia artificial
 
-Se utilizó ChatGPT como apoyo en la organización preliminar de los requisitos, y Claude (Anthropic) como apoyo para revisar la redacción de los requisitos según ISO/IEC/IEEE 29148 e ISO/IEC 25010, y para preparar la plantilla LaTeX, el script de cálculos y el formato de los instrumentos. Los datos de las encuestas, la priorización y el análisis son de elaboración propia y se verificaron con los participantes.
+Se utilizó ChatGPT como apoyo en la organización preliminar de los requisitos,  como apoyo para revisar los datos de las encuestas, la priorización y el análisis son de elaboración propia y se verificaron con los participantes.
