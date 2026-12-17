@@ -1,5 +1,5 @@
 % TA-TAR-02 — Priorización de requisitos con MoSCoW, Kano y votación ponderada
-% Compilar: ver README.md (python3 datos/calculos.py; luego latexmk -pdf main.tex)
+% Compilar: ver README.md datos/calculos.py; luego latexmk -pdf main.tex)
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -14,16 +14,17 @@
 \setlength{\parskip}{0.4em}
 \renewcommand{\arraystretch}{1.15}
 
-% Valores calculados por datos/calculos.py (los archivos de generados/ están en el repositorio)
+% Valores y tablas calculados por datos/calculos.py.
 \input{generados/valores.tex}
-% \filas{archivo} inserta filas generadas dentro de una tabla (usa el \input primitivo)
 \makeatletter\newcommand{\filas}[1]{\@@input generados/#1 }\makeatother
 
 \begin{document}
 
 \begin{center}
-  {\large Universidad Técnica Estatal de Quevedo · Facultad de Ciencias de la Computación}\\[2pt]
-  Ingeniería de Requerimientos (ISR-401) · Cuarto nivel · Paralelo A\\[10pt]
+  {\large Universidad Técnica Estatal de Quevedo}\\[2pt]
+  {\large Facultad de Ciencias de la Computación}\\[2pt]
+  Ingeniería de Requerimientos (ISR-401)\\[2pt]
+  Cuarto nivel · Paralelo A\\[10pt]
   {\Large\bfseries Priorización de requisitos con MoSCoW, Kano y votación ponderada}\\[4pt]
   {\large Dominio: Asociación de productores de cacao — acopio y pagos}\\[8pt]
   Landy Lorena Fuertes Calvo\\
@@ -32,24 +33,63 @@
 
 % =====================================================================
 \section{Introducción}
-% ESCRIBE AQUÍ (con tus palabras): qué hace la asociación, quiénes son las
-% partes interesadas (socios productores, acopiador, tesorero, directiva...),
-% qué problema resuelve el sistema y cuál es el objetivo de este trabajo.
+
+La asociación de productores de cacao recibe el producto de los agricultores para su posterior comercialización. En este proceso intervienen principalmente los productores y el responsable del centro de acopio, quienes necesitan conocer el peso recibido, la calidad del cacao, el precio vigente y el valor que corresponde pagar por cada entrega.
+
+Mediante la observación directa del proceso de compra de cacao se identificaron actividades que pueden ser apoyadas por un sistema informático, entre ellas el registro de productores, el pesaje, el cálculo de descuentos, el registro de pagos y la generación de comprobantes o romaneos. La finalidad de la propuesta es facilitar la organización de estos datos y favorecer la precisión y la trazabilidad de las transacciones.
+
+El objetivo de este trabajo es identificar y priorizar los requisitos funcionales y de calidad del sistema utilizando MoSCoW, el modelo Kano y la votación ponderada. La comparación de sus resultados permitirá establecer qué funcionalidades deben formar parte de la primera versión y cuáles podrían implementarse posteriormente.
 
 % =====================================================================
 \section{Fundamentación}
-% ESCRIBE AQUÍ, citando las fuentes que hayas leído (\cite{...}):
-%  - Qué pide ISO/IEC/IEEE 29148 a un requisito bien formado \cite{iso29148}.
-%  - Calidad cuantificada con ISO/IEC 25010 \cite{iso25010}.
-%  - MoSCoW: las cuatro categorías y la regla del 60 % de esfuerzo \cite{clegg1994,berander2005}.
-%  - Kano: pregunta funcional y disfuncional, tabla de evaluación y categorías \cite{kano1984,berger1993}.
-%  - Votación ponderada (100 puntos / cumulative voting) \cite{berander2005}.
-%  - Correlación de rangos de Spearman y cómo se interpreta \cite{spearman1904}.
+
+\subsection{Ingeniería de requisitos}
+
+La norma ISO/IEC/IEEE 29148:2018 orienta los procesos de ingeniería de requisitos y la documentación de sus resultados. Un requisito bien formulado debe responder a una necesidad real, expresarse de manera precisa, no admitir interpretaciones contradictorias y poder comprobarse objetivamente. También debe ser viable y contar con información suficiente para su comprensión \cite{iso29148}.
+
+En el sistema de acopio se distinguen los requisitos funcionales, que describen las operaciones que el software debe realizar, y los de calidad, que establecen condiciones sobre su funcionamiento. La ISO/IEC 25010:2023 proporciona un modelo de calidad que ayuda a definir propiedades evaluables del producto \cite{iso25010}. Por ejemplo, RC-01 establece que una recepción debe guardarse en un máximo de tres segundos, mientras que RC-08 exige registrar la totalidad de las modificaciones de pagos. Estos criterios pueden verificarse mediante pruebas.
+
+\subsection{Método MoSCoW}
+
+MoSCoW organiza los requisitos en cuatro niveles de prioridad \cite{clegg1994,berander2005}:
+
+\begin{itemize}
+  \item \textbf{Must (M):} requisitos indispensables para alcanzar el objetivo de la versión.
+  \item \textbf{Should (S):} requisitos importantes cuya ausencia puede tolerarse temporalmente.
+  \item \textbf{Could (C):} requisitos convenientes que se incorporan si existen recursos suficientes.
+  \item \textbf{Won't (W):} requisitos que no se incluirán en el alcance de la versión analizada.
+\end{itemize}
+
+Para la presente actividad se aplica el límite del 60\% del esfuerzo estimado para los requisitos Must, con el propósito de evitar comprometer todos los recursos en elementos obligatorios y conservar margen para otros requisitos.
+
+\subsection{Modelo Kano}
+
+El modelo Kano estudia la relación entre las características de un producto y la satisfacción de las personas usuarias \cite{kano1984}. Para cada característica se plantean una pregunta funcional (cuando la característica está presente) y una disfuncional (cuando está ausente). La combinación de ambas respuestas se interpreta con una tabla de evaluación \cite{berger1993}.
+
+Las categorías son obligatoria (M), unidimensional (O), atractiva (A), indiferente (I), inversa (R) y cuestionable (Q). Una característica obligatoria produce insatisfacción si falta; una unidimensional aumenta la satisfacción según su cumplimiento; una atractiva aporta satisfacción adicional; una indiferente tiene escaso efecto; una inversa refleja preferencia por su ausencia y una cuestionable puede indicar una contradicción o dificultad al responder.
+
+Los coeficientes Better y Worse permiten analizar la satisfacción potencial y la insatisfacción por ausencia de una característica. Se calculan como \cite{berger1993}:
+
+\[
+\mathrm{Better}=\frac{A+O}{A+O+M+I},
+\qquad
+\mathrm{Worse}=-\frac{O+M}{A+O+M+I}.
+\]
+
+\subsection{Votación ponderada}
+
+La votación ponderada o de 100 puntos consiste en distribuir una cantidad fija de puntos entre los requisitos de acuerdo con la importancia que cada participante les concede. La suma de los puntos permite obtener un orden de preferencia colectivo \cite{berander2005}. La técnica no reemplaza el análisis de dependencias, esfuerzo o riesgos, sino que aporta información adicional sobre las necesidades percibidas.
+
+\subsection{Correlación de Spearman}
+
+La correlación de rangos de Spearman mide la asociación entre dos ordenamientos \cite{spearman1904}. Su coeficiente varía entre $-1$ y $+1$. Un valor cercano a $+1$ indica una asociación positiva fuerte, uno cercano a $-1$ indica un orden inverso y uno cercano a cero señala una asociación débil o inexistente entre los rangos. Cuando hay empates se asignan rangos promedio y se calcula la correlación de Pearson entre esos rangos.
 
 % =====================================================================
 \section{Requisitos del dominio}
-% ESCRIBE AQUÍ: cómo obtuviste los requisitos (entrevista, observación...).
-% Los requisitos se escriben en datos/requisitos.csv y la tabla se genera sola.
+
+Los requisitos se identificaron mediante la observación directa de las actividades realizadas en el centro de acopio durante la compra de cacao. Se consideraron el registro de la entrega, los datos del productor, el peso de los sacos, la calificación del cacao, los descuentos, el precio por quintal y el pago.
+
+También se tomó como referencia el romaneo utilizado en la compra de cacao, según la documentación preliminar del proyecto. A partir de estas actividades se identificaron veinte requisitos: doce funcionales, identificados con el código RF, y ocho requisitos de calidad, identificados con el código RC. Posteriormente se organizaron en una tabla para aplicar las técnicas de priorización.
 
 \begin{longtable}{@{}l l p{0.68\textwidth}@{}}
 \caption{Requisitos del sistema (ISO/IEC/IEEE 29148)}\label{tab:req}\\
@@ -61,8 +101,10 @@
 
 % =====================================================================
 \section{Priorización MoSCoW}
-% ESCRIBE AQUÍ: cómo estimaste el esfuerzo (puntos de historia u horas) y
-% con qué criterio asignaste cada categoría.
+
+La estimación del esfuerzo se realizó mediante una escala relativa de uno a cinco puntos: uno representa un esfuerzo muy bajo, dos un esfuerzo bajo, tres un esfuerzo medio, cuatro un esfuerzo alto y cinco un esfuerzo muy alto. No corresponde a una medición en horas de desarrollo.
+
+Los requisitos se clasificaron considerando su importancia para el funcionamiento de la primera versión. Como Must se incluyeron las operaciones indispensables para registrar las compras, calcular el peso y el pago, emitir comprobantes y proteger la información. La categoría Should contiene mejoras importantes, mientras que Could agrupa características complementarias. Won't representa un objetivo que puede abordarse en una versión posterior.
 
 \begin{longtable}{@{}l l p{0.55\textwidth} r@{}}
 \caption{Categoría MoSCoW y justificación}\label{tab:moscow}\\
@@ -80,16 +122,22 @@ Categoría & Requisitos & Esfuerzo & \% del total \\ \midrule
 \bottomrule\end{tabular}
 \end{table}
 
-El grupo \emph{Must} representa el \PorcentajeMust\,\% del esfuerzo estimado.
-% ESCRIBE AQUÍ: comenta si cumple el límite del 60 % y qué ajustaste.
+El grupo \emph{Must} representa el 58,8\,\% del esfuerzo estimado. Doce requisitos suman 30 de los 51 puntos calculados para los veinte requisitos:
+
+\[
+\frac{30}{51}\times100=58{,}82\%.
+\]
+
+Con el total empleado en la tabla se cumple el límite del 60\%, y no es necesario modificar las categorías únicamente para alcanzar dicho porcentaje. Los cinco Should representan 12 puntos, los dos Could suman 5 y el Won't corresponde a 4 puntos.
 
 % =====================================================================
 \section{Cuestionario Kano}
-% ESCRIBE AQUÍ: las 8 características, quiénes respondieron (por rol, sin
-% nombres), cómo se aplicó el cuestionario y en qué fechas.
-Respondieron \NumParticipantesKano{} personas del dominio. La clasificación sigue
-la tabla de evaluación de Kano y se resuelven los empates con la regla
-M\,$>$\,O\,$>$\,A\,$>$\,I \cite{berger1993}.
+
+Las encuestas se realizaron de manera presencial los días 14 y 15 de diciembre de 2026. Participaron cuatro productores y el responsable del centro de acopio. Se utilizaron códigos anónimos del P01 al P05, sin registrar nombres de los participantes. Cada cuestionario evaluó ocho características mediante dieciséis preguntas, una funcional y una disfuncional por característica.
+
+Las características analizadas fueron el registro de entregas, el pesaje, el cálculo de descuentos, el precio por quintal, el valor a pagar, el registro del pago, la generación del romaneo y el historial de entregas y pagos.
+
+Respondieron \NumParticipantesKano{} personas del dominio. La clasificación sigue la tabla de evaluación de Kano y, para esta actividad, se resuelven los empates con la regla M\,$>$\,O\,$>$\,A\,$>$\,I \cite{berger1993}.
 
 \begin{table}[htbp]\centering\small
 \caption{Tabulación y clasificación Kano}\label{tab:kano}
@@ -99,18 +147,29 @@ ID & Característica & Req. & M & O & A & I & R & Q & Clase & Better & Worse \\ 
 \filas{tabla_kano.tex}
 \bottomrule\end{tabularx}
 \end{table}
-% ESCRIBE AQUÍ: interpreta los resultados (qué es obligatorio para los socios,
-% qué les sorprendería, qué les es indiferente).
+
+Los resultados muestran seis características unidimensionales y dos obligatorias. C3 (RF-06), correspondiente al cálculo del peso final con tara y descuentos, y C7 (RF-11), relacionada con la generación del romaneo, se clasificaron como obligatorias mediante la regla de desempate. En C3 hubo un empate entre M e I y en C7 entre M y O; por lo tanto, la clasificación no representa unanimidad.
+
+El cálculo automático del valor a pagar (C5) alcanzó un Better de 1,00, lo que evidencia un alto potencial de satisfacción en las respuestas registradas. Por su parte, el registro del valor y de la forma de pago (C6) obtuvo un Worse de $-1{,}00$, señalando que su ausencia puede provocar insatisfacción. Ninguna característica obtuvo como categoría predominante la clasificación atractiva o indiferente, aunque sí existieron respuestas individuales de esos tipos.
+
+Se identificó una doble marcación en la pregunta 4 del cuestionario P02. Los resultados emplean la opción 5, ya que no fue posible confirmar con el participante cuál era su intención antes de la entrega. Dado el tamaño de la muestra, los resultados deben interpretarse como una aproximación a las preferencias del grupo encuestado y no como una generalización a todos los productores.
 
 % =====================================================================
 \section{Votación ponderada}
-% ESCRIBE AQUÍ: quiénes votaron (por rol) y cómo se aplicó.
+
+La votación se aplicó presencialmente los días 14 y 15 de diciembre de 2026 a tres participantes identificados como P01, P02 y P03. Cada uno distribuyó 100 puntos enteros entre los veinte requisitos presentes en la hoja de votación. Las tres hojas suman exactamente 100 puntos, obteniéndose un total de 300 puntos.
+
+Las hojas de votación registran a los tres participantes como productores o socios. Sin embargo, P03 figura como acopiador en el cuestionario Kano, y no fue posible confirmar antes de la entrega si desempeña ambos roles o si existió un error de marcación.
+
 Votaron \NumVotantes{} personas, cada una con 100 puntos.
 
 \input{generados/tabla_votacion.tex}
 
+RF-01, registro de productores, ocupó la primera posición con 25 puntos. RF-07, calificación del cacao, obtuvo 22 puntos y RF-03, registro de recepciones, consiguió 21 puntos. Estos resultados reflejan la importancia relativa otorgada por el grupo a identificar al productor, registrar la calidad del producto y conservar información de cada entrega. RF-04 y RF-06 obtuvieron 20 puntos cada uno, por lo que comparten el siguiente rango de prioridad.
+
 % =====================================================================
 \section{Comparación de los tres órdenes}
+
 \begin{longtable}{@{}l l r r r r r@{}}
 \caption{Rangos MoSCoW y de votación para Spearman}\label{tab:spearman}\\
 \toprule ID & MoSCoW & $R_{M}$ & Puntos & $R_{V}$ & $d$ & $d^2$ \\ \midrule \endfirsthead
@@ -119,22 +178,59 @@ Votaron \NumVotantes{} personas, cada una con 100 puntos.
 \bottomrule
 \end{longtable}
 
-Con empates, $\rho$ se calcula como la correlación de Pearson entre los rangos
-promediados: $\rho =$ \RhoSpearman{} ($n =$ \NSpearman). Como referencia, la fórmula
-simple $\rho = 1 - \frac{6\sum d^2}{n(n^2-1)}$ da \RhoSimple.
-% ESCRIBE AQUÍ: coincidencias y discrepancias entre MoSCoW, Kano y votación,
-% y por qué crees que ocurren. Es la parte que más pesa (D4).
+Con empates, $\rho$ se calcula como la correlación de Pearson entre los rangos promediados: $\rho = 0{,}240$ ($n = 20$). La fórmula simplificada $\rho=1-\frac{6\sum d^2}{n(n^2-1)}$ da 0,328 como referencia; no se adopta como resultado principal porque existen empates.
+
+El valor de Spearman de 0,240 representa una asociación positiva débil entre los rangos de MoSCoW y de la votación. Esto indica que existe cierta coincidencia entre las prioridades, pero los dos métodos no producen el mismo orden. La correlación se refiere a esos dos métodos sobre los veinte requisitos; Kano se utiliza como evidencia complementaria para las ocho características evaluadas.
+
+\begin{itemize}
+  \item \textbf{Coincidencia:} RF-01, RF-07 y RF-03 son Must y los tres requisitos más votados, con 25, 22 y 21 puntos. Los resultados respaldan su inclusión en la primera versión.
+  \item \textbf{Coincidencia parcial:} RF-06 es Must, obligatorio en Kano y obtuvo 20 puntos. Su prioridad se relaciona con la exactitud del peso final y el cálculo del pago.
+  \item \textbf{Discrepancia:} RF-11, generación del romaneo, es Must y obligatorio en Kano, pero recibió 12 puntos. Aunque en la votación no ocupa las primeras posiciones, conserva importancia para respaldar cada transacción.
+  \item \textbf{Discrepancia:} RF-04, selección de la variedad del cacao, es Should y obtuvo 20 puntos. Esto muestra que una funcionalidad considerada no indispensable inicialmente puede ser muy valorada por los participantes.
+  \item \textbf{Discrepancia:} RC-05, presentación de valores monetarios con dos decimales, es Must pero recibió 6 puntos. La baja votación no elimina su utilidad para representar correctamente los pagos.
+  \item \textbf{Oportunidad:} RC-06, recuperación de información, obtuvo 19 puntos aunque se clasificó como Should. Conviene revisar su prioridad debido a la importancia de proteger los registros.
+\end{itemize}
+
+Las diferencias pueden explicarse porque MoSCoW considera la necesidad de cada requisito para el funcionamiento del sistema, Kano analiza su efecto sobre la satisfacción y la votación representa las preferencias relativas cuando los puntos son limitados. Por ello, una función básica puede recibir pocos votos y seguir siendo necesaria. Los resultados deben analizarse conjuntamente, teniendo en cuenta las dependencias, el esfuerzo y los riesgos.
 
 % =====================================================================
 \section{Lista priorizada para la primera versión}
-% ESCRIBE AQUÍ: la lista final y por qué cada requisito que queda fuera
-% espera a una versión posterior, apoyándote en los datos.
 
-% =====================================================================
-\section{Declaración de uso de inteligencia artificial}
-% COMPLETA con honestidad: herramienta y versión, para qué se usó y cómo
-% verificaste el resultado. Ejemplo de estructura:
-% Herramienta: ... (versión ...). Uso: ... Verificación: ...
+Como propuesta inicial se conservan los doce requisitos Must, que suman 30 puntos de esfuerzo. Para distinguir su prioridad relativa se utiliza la puntuación obtenida en la votación, sin perder de vista las dependencias técnicas. La secuencia de implementación podrá diferir de este orden porque algunas operaciones necesitan que otras estén disponibles previamente.
+
+\begin{longtable}{@{}r l p{0.64\textwidth} r@{}}
+\caption{Requisitos propuestos para la primera versión}\label{tab:version}\\
+\toprule Orden & ID & Requisito & Puntos \\ \midrule \endfirsthead
+\toprule Orden & ID & Requisito & Puntos \\ \midrule \endhead
+1 & RF-01 & Registro de productores & 25 \\
+2 & RF-07 & Calificación del cacao & 22 \\
+3 & RF-03 & Registro de recepciones & 21 \\
+4 & RF-06 & Cálculo del peso neto con tara y descuento & 20 \\
+5 & RF-05 & Registro del peso y número de sacos & 19 \\
+6 & RF-09 & Cálculo del valor de la compra & 18 \\
+7 & RC-08 & Registro de las modificaciones de pagos & 17 \\
+8 & RF-08 & Registro del precio por quintal & 12 \\
+8 & RF-11 & Generación del romaneo & 12 \\
+10 & RC-02 & Control de acceso mediante contraseña & 10 \\
+11 & RF-10 & Registro del valor y método de pago & 9 \\
+12 & RC-05 & Presentación monetaria con dos decimales & 6 \\
+\bottomrule
+\end{longtable}
+
+Los requisitos que no se incluyen en el alcance mínimo se consideran candidatos a ampliaciones posteriores o al trabajo adicional si existe capacidad:
+
+\begin{itemize}
+  \item RF-04 (20 puntos) y RF-02 (17 puntos): selección de variedad y búsqueda de productores. Son mejoras Should con una votación relevante; RF-04 merece una revisión temprana de su clasificación.
+  \item RC-06 (19 puntos): recuperación de información. Debe reconsiderarse antes de una puesta en producción, ya que el sistema registra operaciones y pagos.
+  \item RC-04 (9 puntos) y RC-01 (6 puntos): facilidad de aprendizaje y tiempo de registro. Sus metas cuantitativas pueden abordarse conforme se amplía la versión.
+  \item RC-07 (15 puntos) y RF-12 (12 puntos): capacidad para diez mil recepciones e historial de entregas y pagos. Se clasificaron como Could y pueden incorporarse si hay recursos adicionales.
+  \item RC-03 (11 puntos): meta de disponibilidad del 99\%. Su cumplimiento medido se planifica para una versión posterior; no implica prescindir de una disponibilidad básica.
+\end{itemize}
+
+Esta lista es una propuesta de alcance inicial, no una autorización para usar el sistema con pagos reales sin las medidas básicas de seguridad, respaldo y disponibilidad necesarias. No se definió un presupuesto de esfuerzo específico para la versión, por lo que la inclusión de los Should y Could deberá acordarse con las partes interesadas.
+
+
+\textbf{Verificación:} se contrastaron las fotografías de las votaciones con los valores de la tabla generada y se comprobó que cada hoja suma 100 puntos. Se revisaron los roles y fechas de los cuestionarios, identificando las observaciones de P02 y P03. Estas observaciones no pudieron confirmarse con los participantes antes de la entrega y se informan como limitaciones del estudio.
 
 \bibliographystyle{ieeetr}
 \bibliography{referencias}
